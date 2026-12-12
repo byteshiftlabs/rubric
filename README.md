@@ -5,41 +5,20 @@
 
 A set of reusable prompt guides for AI-assisted software work.
 
-## What this is
-
-A collection of short guides — one per task (debugging, code review, release checks, and so on) — plus rules that stay the same no matter which task you're doing. You pick only the guides a task needs, instead of loading the whole repo every time.
-
 ## Quick start
 
-1. Pick one concrete task. For example: "debug a regression" or "review this PR."
-2. Load [core/shared-contract.md](core/shared-contract.md) — the rules that apply to every task.
-3. Load one workflow guide that matches the task, for example [development/debugging.md](development/debugging.md) or [development/code-review.md](development/code-review.md).
-4. If you're tuning the prompt for a specific model, also load [development/model-adapters.md](development/model-adapters.md).
-5. Run the task with just those files. Don't load anything else unless the task changes.
+Load only the guides a task needs:
 
-Good starting combinations:
+1. [core/shared-contract.md](core/shared-contract.md), the rules for every task. Add [core/memory-contract.md](core/memory-contract.md) if the host has memory.
+2. One task guide, such as [debugging](development/debugging.md), [code review](development/code-review.md), [test generation](development/test-generation.md), [git workflow](development/git-workflow.md) or [release check](development/repo-integrity-audit.md). The rest are in [development](development) and [setup](setup).
+3. Optionally, [development/model-adapters.md](development/model-adapters.md) to adjust prompt structure for a model family (Claude, GPT, Gemini, Llama, Mistral, Grok, or reasoning models). Make per-model changes there, not in the task guides.
 
-- Debugging: [core/shared-contract.md](core/shared-contract.md) + [development/debugging.md](development/debugging.md)
-- Code review: [core/shared-contract.md](core/shared-contract.md) + [development/code-review.md](development/code-review.md)
-- Release check: [core/shared-contract.md](core/shared-contract.md) + [development/repo-integrity-audit.md](development/repo-integrity-audit.md)
-
-## Rules for using this repo
-
-- Load a small, task-sized bundle. Don't load every guide by default.
-- Keep `core/shared-contract.md` stable across tasks — it's the one thing that shouldn't change.
-- Only change prompt wording per model through [development/model-adapters.md](development/model-adapters.md), not by rewriting task guides.
-- If you're packaging this repo for a tool, search index, or MCP server, see [meta/CONSUMING.md](meta/CONSUMING.md) — don't bundle everything into one payload.
+If you are packaging this repo for a tool, search index or MCP server, see [meta/CONSUMING.md](meta/CONSUMING.md).
 
 ## What this does and doesn't guarantee
 
 - **This standardizes inputs, not outputs.** Loading the same guides for the same task does not make two runs produce the same result — the model's generation is still stochastic. What this repo controls is what rules, scope, and checklist the model sees before it starts, not what it does with them.
 - **There is no measured evidence this improves outcomes.** No controlled before/after evaluation of this repo exists. Its rationale is established prompt-engineering and process-engineering practice (scoped context, explicit non-negotiable rules, checklists with mandatory per-section status) applied consistently, not a benchmarked result specific to this repo.
-
-## The three layers
-
-1. **Shared rules** — [core/shared-contract.md](core/shared-contract.md) (plus [core/memory-contract.md](core/memory-contract.md) if the host has memory). These don't change by task or model. Release gating lives in [development/repo-integrity-audit.md](development/repo-integrity-audit.md) instead, since it's task-shaped, not a standing rule.
-2. **Model adapters** — [development/model-adapters.md](development/model-adapters.md) changes prompt structure per model family (Claude, GPT, Gemini, Llama, Mistral, Grok, or reasoning models like o1/o3) without changing the task rules.
-3. **Task guides** — one file per kind of work: [debugging](development/debugging.md), [code review](development/code-review.md), [test generation](development/test-generation.md), [git workflow](development/git-workflow.md), and the rest of [development](development) and [setup](setup).
 
 ## Running this repo as an MCP server
 
